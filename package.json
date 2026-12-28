@@ -1,0 +1,25 @@
+{
+  "name": "video-generation-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --format=esm --minify-syntax --legal-comments=eof --outfile=server/video-maker.mjs",
+    "typecheck": "tsc",
+    "pretest": "npm run typecheck && npm run build",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

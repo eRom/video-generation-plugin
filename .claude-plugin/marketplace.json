@@ -1,0 +1,5 @@
+{
+  "name": "video-generation-plugin",
+  "owner": { "name": "Romain Ecarnot" },
+  "plugins": [{ "name": "video-maker", "source": "./", "description": "Génère, retouche et prolonge des vidéos avec cinq modèles d'OpenRouter." }]
+}

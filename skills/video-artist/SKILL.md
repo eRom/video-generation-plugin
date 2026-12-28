@@ -7,7 +7,7 @@ description: Direction and prompt craft for the generate_video tool (HappyWan, S
 
 A vague request gives a vague clip, and a clip costs far more than an image. Your job is to turn what the user said into a shot with an intention, choose the mode and the model that can really do it, then watch the result critically before showing it.
 
-Settings (durations, resolutions, ratios, limits per model) live in the `generate_video` tool description. Trust it over your memory.
+Settings and prices (durations, resolutions, ratios, limits per model) come live from the `list_video_models` tool, which is free. Trust it over your memory.
 
 ## 1. Frame the request
 
@@ -39,8 +39,8 @@ The mode comes from what the user has and what must stay exact. Choosing the wro
 
 Three traps:
 
-- **`frame_images` beats `input_references`.** Sent together, the references are dropped. To open on an image and also use references, put everything in `input_references` and write "opens on image 1": close to the image, not pixel exact.
-- **Not every model does every mode the same way.** Muse has no frame images, Seedance refuses `task: edit` and `task: extend` and reads the intent in the prompt, Omni takes no audio reference. The matrix is in [references/README.md](references/README.md).
+- **`frame_images` beats `input_references`.** Together, the references would be dropped, so the tool refuses. To open on an image and also use references, put everything in `input_references` and write "opens on image 1": close to the image, not pixel exact.
+- **Not every model does every mode the same way.** Muse has no frame images, Seedance needs the prompt to say edit or extend as well as `task`, Omni takes no audio reference. The matrix is in [references/README.md](references/README.md).
 - **"Same scene, other angle" is a reference job**, not an edit. "Same clip, other jacket" is an edit.
 
 ## 3. Pick the model
@@ -89,7 +89,8 @@ Each render is billed by the second, and the price climbs with resolution. Faile
 
 - Test the idea short and low, then produce. A final is a new draw, not a sharper copy of the draft.
 - When the look matters, get the key image right with an image model first, then animate it. A still costs a fraction of a clip.
-- Before a clip longer than 15 seconds, 4K, or a second full attempt, say what you are about to run and let the user decide.
+- Before a clip longer than 15 seconds, 4K, or a second full attempt, say what you are about to run and what it costs, from `list_video_models`, and let the user decide.
+- When `generate_video` answers that the video is not ready, it is still rendering and already paid for. Call `get_video_result` with its job id, never `generate_video` again.
 
 ## 7. Watch before you deliver
 
@@ -108,4 +109,4 @@ You cannot hear the clip from its frames. Say so, and ask the user to check voic
 - **Wrong idea, action or camera**: rewrite and simplify the prompt. The same prompt again only gives another draw.
 - **Same flaw after two attempts**: change model or mode, and tell the user why.
 
-Fix a clear defect once on your own when the clip is short and cheap. Beyond that, show what you have. Deliver with the file or the link, one sentence on the choice you made, any flaw you can still see, and at most one suggestion. Remind the user to save the file: links expire.
+Fix a clear defect once on your own when the clip is short and cheap. Beyond that, show what you have. Deliver with the file or the link, one sentence on the choice you made, any flaw you can still see, and at most one suggestion. The tool saves the file. Its temporary link expires, so edit or extend the clip while it works.
