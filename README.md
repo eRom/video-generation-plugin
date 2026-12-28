@@ -4,12 +4,9 @@ Plugin Claude pour générer, retoucher et prolonger des vidéos avec [OpenRoute
 
 ## Installation
 
-Il faut Node 20 ou plus récent et une clé [OpenRouter](https://openrouter.ai/settings/keys), de préférence avec une limite de dépense. Dans Claude Code :
+Il faut Node 20 ou plus récent et une clé [OpenRouter](https://openrouter.ai/settings/keys), de préférence avec une limite de dépense.
 
-```
-/plugin marketplace add eRom/video-generation-plugin
-/plugin install video-maker@video-generation-plugin
-```
+Le plugin est distribué par [erom-marketplace](https://github.com/eRom/erom-marketplace). Dans Claude Code, ajoutez-la avec `/plugin marketplace add eRom/erom-marketplace`, puis installez `video-maker` depuis `/plugin`.
 
 La clé est demandée à l'activation du plugin. Laissez le champ vide si la variable `OPENROUTER_API_KEY` est déjà définie.
 
