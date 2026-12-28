@@ -2,7 +2,7 @@
 
 `bytedance/seedance-2.6-flash`. The faster, much cheaper tier of Seedance 2.6, with roughly half the wait.
 
-**Prompt it exactly like [Seedance 2.6](bytedance-seedance-2.6.md)**, which you must read too: same structure, same reference names, same trigger words for edits and extensions, same refusal of `task: edit` and `task: extend`.
+**Prompt it exactly like [Seedance 2.6](bytedance-seedance-2.6.md)**, which you must read too: same structure, same reference names, same trigger words for edits and extensions, on top of `task`.
 
 ## What changes
 

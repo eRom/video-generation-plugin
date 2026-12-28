@@ -2,7 +2,7 @@
 
 `bytedance/seedance-2.6`. The one for finals: best at contact, weight and objects passing behind others, exact first and last frames, up to 4K. The most expensive of the five by far, so explore with [Flash](bytedance-seedance-2.6-flash.md) first. Both read prompts the same way.
 
-It guesses the task from the assets and the words. **Your verbs choose the mode.** An "add" or a "replace" next to a reference clip can turn a new video into an edit.
+It guesses the task from the assets and the words. **Your verbs choose the mode.** An "add" or a "replace" next to a reference clip can turn a new video into an edit: `task: generate` prevents it.
 
 ## Structure
 
@@ -43,7 +43,7 @@ Refer to "Image 1", "Video 1", "Audio 1", in the order sent. Bind every one in t
 
 ## Edit
 
-No `task: edit` here, it is refused. Send the clip as a reference, leave the ratio out and set `duration` to `-1`: both follow the source, and any other value makes the job fail. Open with the task:
+Send the clip with `task: edit`, and leave out the ratio and the duration: both follow the source. The prompt must say it too. Open with the task:
 
 > Editing task: in Video 1, from 4 to 6 seconds, change the man's action from drinking coffee to mopping the floor. Leave everything else unchanged.
 
@@ -56,7 +56,7 @@ No `task: edit` here, it is refused. Send the clip as a reference, leave the rat
 
 ## Extend
 
-No `task: extend` either. Send the clip as a reference and use a trigger: continue, extend, continue the story.
+Send the clip with `task: extend` and use a trigger as well: continue, extend, continue the story.
 
 > Continue Video 1 after its last frame. The door opens and the woman from Image 1 steps in, out of breath. Same light, same room tone, no cut.
 
@@ -80,4 +80,4 @@ Strong: "Realistic kitchen at dusk, fixed camera at table height. 0-2s: a full g
 - Music despite "no music": say it at the start and at the end, and name its forms: music, score, melody, ambient pad.
 - Glowing eyes: soften the emotion words ("amazed", not "extremely shocked") and add "normal human eyes".
 - The edit comes back a fraction of a second shorter: normal. If the length must match, trim the source to 8n+1 frames.
-- The job fails on a task mismatch: your verbs say edit or extend and your settings say something else, or the reverse.
+- The job fails on a task mismatch: your verbs say edit or extend and `task` says something else, or the reverse.

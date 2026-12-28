@@ -16,8 +16,8 @@ Only what decides whether a mode is possible, or changes the way to prompt it. T
 | Image references | up to 50 | up to 30 | up to 10 | up to 6 | up to 20 |
 | Video references | up to 10 | up to 10 | up to 5 | up to 3, very short, sound ignored | up to 5 |
 | Audio references | up to 10 | up to 10 | up to 5 | **no** | up to 5 |
-| Edit | `task: edit` | **no `task`**: trigger words in the prompt | same as 2.6 | `task: edit` | `task: edit` |
-| Extend after the end | `task: extend` | **no `task`**: trigger words in the prompt | same as 2.6 | `task: extend` | `task: extend` |
+| Edit | `task: edit` | `task: edit` **and** trigger words in the prompt | same as 2.6 | `task: edit` | `task: edit` |
+| Extend after the end | `task: extend` | `task: extend` **and** trigger words in the prompt | same as 2.6 | `task: extend` | `task: extend` |
 | Add before the start | yes | yes | yes | no | no |
 | Join several clips | yes | not documented | not documented | no | no |
 | Silent file | yes | yes | yes | no, sound always on | no, sound always on |
@@ -25,7 +25,7 @@ Only what decides whether a mode is possible, or changes the way to prompt it. T
 | Best resolution | 1080p | 4K | 1080p | 4K (upscaled) | 720p |
 | Names references as | `@Image1` | `Image 1` or `@Image1` | same as 2.6 | plain words: "the first image" | `@Image1`, case-sensitive |
 
-`task: edit` or `task: extend` sent to Seedance fails with a 400. Its own option for that is `omni_reference_task_type` (`auto`, `reference`, `edit`, `extend`), a provider option.
+OpenRouter refuses `task: edit` and `task: extend` for Seedance, which has its own option, `omni_reference_task_type`. `generate_video` makes the translation: use `task` as with the other models. Without `task`, Seedance decides from the words of the prompt.
 
 ## Breaking a tie
 
@@ -47,13 +47,13 @@ Only what decides whether a mode is possible, or changes the way to prompt it. T
 ## Availability
 
 - **Gemini Omni 1.2 Flash** was marked "temporarily unavailable due to an upstream provider issue" on OpenRouter on 27 December 2026, with a return expected in early January. Until then, use Muse for quick work and Seedance 2.6 Flash for an exact first frame.
-- **Google does not allow editing or extending uploaded videos for users in the European Economic Area, Switzerland and the United Kingdom.** Clips the model made itself are fine. How this applies through OpenRouter is not documented: if it is refused, move to Muse or HappyWan.
+- **Google does not allow editing or extending uploaded videos for users in the European Economic Area, Switzerland and the United Kingdom.** Clips the model made itself are fine: try their job id in `previous_job_id` rather than their link. How this applies through OpenRouter is not documented: if it is refused, move to Muse or HappyWan.
 - A refusal on content (known faces, studio characters, politicians) is not a bug. Do not rephrase to slip past it. Change the subject or tell the user.
 - A credit refusal does not mean the account is empty. OpenRouter holds the estimated cost of running jobs against the balance: let them finish, then retry one at a time. Never announce that credits are exhausted: only the user can see the balance.
 
 ## Input files
 
-- Videos and audio must be public HTTPS links. Images can also be sent as base64.
+- Images can be local files. Videos and audio must be public HTTPS links: for a clip made here, the temporary link that came with it, which `get_video_result` gives again while it works.
 - Muse accepts only 24 fps clips at its own output sizes. Convert first: `ffmpeg -i in.mov -vf "scale=1280:720,fps=24" out.mp4`, with the size that matches the ratio.
 - HappyWan, Muse and Seedance return only the added segment of an extension. To join it to the source, both files need the same size, frame rate and codec, or a re-encode.
 
