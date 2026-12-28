@@ -71,7 +71,7 @@ export interface ServerOptions {
 export function createServer({ client, directory, waitMs = DEFAULT_WAIT_MS, pollMs = DEFAULT_POLL_MS }: ServerOptions): McpServer {
   const deliverJob = (job: Job) => deliver(client, job, directory);
   const tasks = new TasksExtension(new JobTaskStore(client, deliverJob));
-  const server = new McpServer({ name: "video-generation", title: "Video Generation", version: "0.1.0" }, { extensions: [tasks] });
+  const server = new McpServer({ name: "video-generation", title: "Video Generation", version: "0.1.1" }, { extensions: [tasks] });
 
   server.registerTool(
     "generate_video",
