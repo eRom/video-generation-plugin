@@ -37,4 +37,6 @@ npm install
 npm test
 ```
 
-`npm test` vérifie les types, reconstruit `server/video-maker.mjs` et lance les tests contre un faux OpenRouter local, sans clé et sans frais. Le fichier reconstruit fait partie du dépôt : c'est lui que le plugin exécute.
+`npm test` vérifie les types, reconstruit `plugin/server/video-maker.mjs` et lance les tests contre un faux OpenRouter local, sans clé et sans frais. Le fichier reconstruit fait partie du dépôt : c'est lui que le plugin exécute.
+
+Seul le dossier `plugin/` est installé chez l'utilisateur. Pour essayer une modification sans passer par la marketplace : `claude --plugin-dir ./plugin`.

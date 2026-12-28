@@ -3,7 +3,7 @@
   "name": "video-maker",
   "displayName": "Video Maker",
   "description": "Génère, retouche et prolonge des vidéos avec cinq modèles d'OpenRouter, enregistrées sur l'ordinateur, et apprend à Claude à cadrer la demande, choisir le mode et le modèle, et écrire le prompt qu'il attend.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "Romain Ecarnot", "url": "https://github.com/eRom" },
   "repository": "https://github.com/eRom/video-generation-plugin",
   "keywords": ["video", "video-generation", "mcp", "openrouter", "prompting"],

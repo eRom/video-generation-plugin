@@ -24,7 +24,7 @@ test("the bundled server renders a clip as a background task", async (t) => {
 
   await client.connect(new StdioClientTransport({
     command: process.execPath,
-    args: [fileURLToPath(new URL("../server/video-maker.mjs", import.meta.url))],
+    args: [fileURLToPath(new URL("../plugin/server/video-maker.mjs", import.meta.url))],
     env: { VIDEO_MAKER_API_KEY: "key", OPENROUTER_BASE_URL: fake.baseUrl, VIDEO_OUTPUT_DIR: directory },
   }));
   const { tools } = await client.listTools();

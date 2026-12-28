@@ -19088,7 +19088,7 @@ Each video is billed by the second to the user's OpenRouter account. list_video_
   generate_audio: boolean2().optional().describe("Sound is on unless this is false. Some models always make sound")
 });
 function createServer({ client: client2, directory: directory2, waitMs = DEFAULT_WAIT_MS, pollMs = DEFAULT_POLL_MS }) {
-  let deliverJob = (job) => deliver(client2, job, directory2), tasks = new TasksExtension(new JobTaskStore(client2, deliverJob)), server = new McpServer({ name: "video-generation", title: "Video Generation", version: "0.1.0" }, { extensions: [tasks] });
+  let deliverJob = (job) => deliver(client2, job, directory2), tasks = new TasksExtension(new JobTaskStore(client2, deliverJob)), server = new McpServer({ name: "video-generation", title: "Video Generation", version: "0.1.1" }, { extensions: [tasks] });
   server.registerTool(
     "generate_video",
     {
